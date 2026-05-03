@@ -22,7 +22,7 @@ export default function AssistantPage() {
 
   // Check backend health on mount
   useEffect(() => {
-    fetch("http://localhost:5002/api/health")
+    fetch("/api/chat", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({message:"ping"}) })
       .then(res => res.json())
       .then(() => setIsConnected(true))
       .catch(() => setIsConnected(false));
@@ -43,7 +43,7 @@ export default function AssistantPage() {
     setIsLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5002/api/chat", {
+      const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: textToSend }),
